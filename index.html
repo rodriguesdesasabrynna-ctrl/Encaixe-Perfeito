@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encaixe Perfeito - Molduras e Quebra-Cabeças</title>
+
+    <style>
+        /* Estilos CSS (tudo aqui dentro) */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+            color: #333;
+            /* Adicionado smooth-scroll para a rolagem suave */
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo img {
+            height: 70px; /* Tamanho do logo alterado */
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 2.5rem;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul a:hover {
+            color: #d1b066; /* Cor do logo */
+        }
+
+        /* Hero Banner - alterado para um background azul e nova imagem */
+        .hero-banner {
+    background-color: black;
+    background-image: none; /* Remove imagem de fundo */
+    color: #D4AF37;
+    text-align: center;
+    padding: 10rem 2rem;
+}
+
+        .banner-content h2 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .banner-content p {
+            font-size: 1.6rem;
+            font-weight: 300;
+            margin-top: 0.5rem;
+        }
+
+        .cta-button {
+            background-color: #d1b066; /* Cor do logo */
+            color: #fff;
+            padding: 1.2rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+            margin-top: 1.5rem;
+        }
+
+        .cta-button:hover {
+            background-color: #b8985c;
+        }
+
+        /* Galeria de Produtos */
+        .products-gallery {
+            padding: 4rem 2rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products-gallery h3 {
+            font-size: 2.5rem;
+            color: #444;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .products-gallery h3::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background-color: #d1b066; /* Cor do logo */
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-item {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        /* Torna o cursor de passar o mouse clicável */
+        .product-item img {
+            cursor: pointer;
+        }
+
+        .product-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .product-item h4 {
+            font-size: 1.2rem;
+            color: #333;
+            margin: 0.5rem 0;
+        }
+
+        .product-item p {
+            font-size: 1rem;
+            color: #666;
+            margin: 0.5rem 0 0;
+        }
+        
+        .product-item .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d1b066;
+            margin-top: 1rem;
+        }
+
+        /* Estilo para o novo botão de produto */
+        .product-button {
+            display: block;
+            margin-top: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background-color: #d1b066;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        
+        .product-button:hover {
+            background-color: #b8985c;
+        }
+        
+        /* Estilos do Modal */
+        .modal {
+            display: none; /* Inicia escondido */
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        .modal-content-container {
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close-modal:hover,
+        .close-modal:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #222;
+            color: #ccc;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #d1b066;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://i.postimg.cc/FFYChYN4/IMG-20250802-WA0161.jpg"
+                alt="Logo Encaixe Perfeito">
+            </div>
+            <ul>
+                <li><a href="#">Início</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <div class="banner-content">
+                <h2>Não é só decoração. É alma em forma de imagem.</h2>
+                <p>Cada quebra-cabeça conta uma história, nós molduramos com mãos dedicadas, com carinho em cada detalhe e propósito em cada entrega. Mais do que um quadro, entregamos memórias eternizadas.</p>
+                <a href="#produtos" class="cta-button">Ver Produtos</a>
+            </div>
+        </section>
+
+        <section id="produtos" class="products-gallery">
+            <h3>Nossos Produtos</h3>
+            <div class="product-grid">
+                
+                <div class="product-item">
+    <img src="https://i.postimg.cc/5jWYtD2r/IMG-20250803-WA0018.jpg" alt="Quebra-cabeça Aurora Boreal">
+    <h4>Aurora Boreal</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Aurora Boreal" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/PrDRJ74Q/IMG-20250803-WA0019.jpg" alt="Quebra-cabeça Mini café em florença">
+    <h4>Mini café em florença</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Mini café em florença" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/NG5VqF2V/IMG-20250803-WA0020.jpg" alt="Quebra-cabeça Snoopy - Peanuts">
+    <h4>Snoopy - Peanuts</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Snoopy - Peanuts" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/NGSngt10/IMG-20250803-WA0021.jpg" alt="Quebra-cabeça Café em Paris">
+    <h4>Café em Paris</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Café em Paris" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/6pN1vhbJ/IMG-20250803-WA0022.jpg" alt="Quebra-cabeça Estrada com Cipreste e estrela - Van Gogh">
+    <h4>Estrada com Cipreste e estrela - Van Gogh</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Estrada com Cipreste e estrela - Van Gogh" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/mgNpNFKc/IMG-20250803-WA0023.jpg" alt="Quebra-cabeça Noite de luz">
+    <h4>Noite de luz</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Noite de luz" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/fbz2HRh8/IMG-20250803-WA0024.jpg" alt="Quebra-cabeça Doceria colorida">
+    <h4>Doceria colorida</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Doceria colorida" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/TPtkBvdf/IMG-20250803-WA0025.jpg" alt="Quebra-cabeça Selfie pets">
+    <h4>Selfie pets</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Selfie pets" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/MTXsS3HR/IMG-20250803-WA0026.jpg" alt="Quebra-cabeça Sistema solar">
+    <h4>Sistema solar</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Sistema solar" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/NMVdf82n/IMG-20250803-WA0027.jpg" alt="Quebra-cabeça Tigres">
+    <h4>Tigres</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Tigres" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/dQkWNfzc/IMG-20250803-WA0028.jpg" alt="Quebra-cabeça Basílica da Sagrada Família">
+    <h4>Basílica da Sagrada Família</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Basílica da Sagrada Família" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/kGbfVVxg/IMG-20250803-WA0029.jpg" alt="Quebra-cabeça Santa Ceia Nordestina - Eduardo Lima">
+    <h4>Santa Ceia Nordestina - Eduardo Lima</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Santa Ceia Nordestina - Eduardo Lima" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/7PFKFVkG/IMG-20250803-WA0030.jpg" alt="Quebra-cabeça Picolés">
+    <h4>Picolés</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Picolés" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/4NpWs9f8/IMG-20250803-WA0031.jpg" alt="Quebra-cabeça Felinos adoráveis">
+    <h4>Felinos adoráveis</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Felinos adoráveis" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/zG50BG3q/IMG-20250803-WA0032.jpg" alt="Quebra-cabeça Barcos Impressionistas">
+    <h4>Barcos Impressionistas</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Barcos Impressionistas" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/523pFWFL/IMG-20250803-WA0033.jpg" alt="Quebra-cabeça Cães estilosos">
+    <h4>Cães estilosos</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Cães estilosos" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/pdLCfcD7/IMG-20250803-WA0034.jpg" alt="Quebra-cabeça Vale Gelado">
+    <h4>Vale Gelado</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Vale Gelado" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/5tK3n5gt/IMG-20250803-WA0035.jpg" alt="Quebra-cabeça Arco do Triunfo">
+    <h4>Arco do Triunfo</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Arco do Triunfo" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/bJGRMGV9/IMG-20250803-WA0036.jpg" alt="Quebra-cabeça Entardecer na Vinícula">
+    <h4>Entardecer na Vinícula</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Entardecer na Vinícula" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/rmv9L8vX/IMG-20250803-WA0037.jpg" alt="Quebra-cabeça Space Jam">
+    <h4>Space Jam</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Space Jam" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/rsxNVBkd/IMG-20250803-WA0038.jpg" alt="Quebra-cabeça Selfie Cats">
+    <h4>Selfie Cats</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Selfie Cats" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/RCHRLHHM/IMG-20250803-WA0039.jpg" alt="Quebra-cabeça Skylines Cosmopolitas">
+    <h4>Skylines Cosmopolitas</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Skylines Cosmopolitas" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/ncf1Rh4q/IMG-20250803-WA0040.jpg" alt="Quebra-cabeça Riacho nos Alpes">
+    <h4>Riacho nos Alpes</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Riacho nos Alpes" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/J4359Cxv/IMG-20250803-WA0041.jpg" alt="Quebra-cabeça Brincadeira de Criança">
+    <h4>Brincadeira de Criança</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Brincadeira de Criança" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/kgnvCYh4/IMG-20250803-WA0042.jpg" alt="Quebra-cabeça The National Gallery">
+    <h4>The National Gallery</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: The National Gallery" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/RZXQZ1jT/IMG-20250803-WA0043.jpg" alt="Quebra-cabeça Hollywood anos 50">
+    <h4>Hollywood anos 50</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Hollywood anos 50" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/vmT7ggyw/IMG-20250803-WA0044.jpg" alt="Quebra-cabeça Hello Kitty e Amigos">
+    <h4>Hello Kitty e Amigos</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Hello Kitty e Amigos" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/q7Fs8JBh/IMG-20250803-WA0045.jpg" alt="Quebra-cabeça Old London">
+    <h4>Old London</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Old London" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/C1fj73dv/IMG-20250803-WA0046.jpg" alt="Quebra-cabeça Romero Britto - Flower">
+    <h4>Romero Britto - Flower</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Romero Britto - Flower" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/VvQXVKCz/IMG-20250803-WA0047.jpg" alt="Quebra-cabeça Princesas">
+    <h4>Princesas</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Princesas" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/Zn86t68p/IMG-20250803-WA0048.jpg" alt="Quebra-cabeça Azenhas do Mar">
+    <h4>Azenhas do Mar</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Azenhas do Mar" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/mZCYHWvk/IMG-20250803-WA0049.jpg" alt="Quebra-cabeça Ponte espelhada">
+    <h4>Ponte espelhada</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Ponte espelhada" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/ZKmrPDmc/IMG-20250803-WA0050.jpg" alt="Quebra-cabeça Market Hall Rotterdam">
+    <h4>Market Hall Rotterdam</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Market Hall Rotterdam" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/J4Qjpc4W/IMG-20250803-WA0051.jpg" alt="Quebra-cabeça Frida Khalo">
+    <h4>Frida Khalo</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Frida Khalo" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/fRTmptJS/IMG-20250803-WA0052.jpg" alt="Quebra-cabeça Havana">
+    <h4>Havana</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Havana" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/3xSmT8vS/IMG-20250803-WA0053.jpg" alt="Quebra-cabeça Amsterdam">
+    <h4>Amsterdam</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Amsterdam" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/KY1Lc67Z/IMG-20250803-WA0054.jpg" alt="Quebra-cabeça Lago na Primavera">
+    <h4>Lago na Primavera</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Lago na Primavera" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/HLFMr63b/IMG-20250803-WA0055.jpg" alt="Quebra-cabeça Tabela Periódica">
+    <h4>Tabela Periódica</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Tabela Periódica" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/LXf1Lj0w/IMG-20250803-WA0056.jpg" alt="Quebra-cabeça Passeio em Lisboa">
+    <h4>Passeio em Lisboa</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Passeio em Lisboa" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/Y0Hm3j59/IMG-20250803-WA0057.jpg" alt="Quebra-cabeça Copenhague">
+    <h4>Copenhague</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Copenhague" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/KjD3sxb5/IMG-20250803-WA0058.jpg" alt="Quebra-cabeça Rio Danúbio">
+    <h4>Rio Danúbio</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Rio Danúbio" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+<div class="product-item">
+    <img src="https://i.postimg.cc/Y26FSfFm/IMG-20250803-WA0059.jpg" alt="Quebra-cabeça Panorâmico Harry Potter - (BRILHA NO ESCURO)">
+    <h4>Quebra-Cabeça Panorâmico Harry Potter - (BRILHA NO ESCURO)</h4>
+    <p>500 Pcs | 40L x 60C cm | Moldura de sua escolha</p>
+    <p class="price">R$230,00</p>
+    <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Quebra-Cabeça Panorâmico Harry Potter - (BRILHA NO ESCURO)" target="_blank" class="product-button">
+        Escolha sua moldura
+    </a>
+</div>
+
+            <div class="products-category">
+                <h4>Quebra-cabeças de 1000 Peças</h4>
+                <div class="product-grid">
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/XJHfTkpC/Recanto-dos-Cisnes.jpg" alt="Quebra-cabeça Casa no Lago" onclick="openModal(this)">
+                        <h4>Casa no Lago (1000 Pcs)</h4>
+                        <p>27,1C x 37,6L centímetros</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Casa no Lago" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+            
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/x8BKdjGj/IMG-20250802-WA0191.jpg" alt="Quebra-cabeça Catedral da Sé" onclick="openModal(this)">
+                        <h4>Catedral da Sé (1000 Pcs)</h4>
+                        <p>19,8C X 19,8L centímetros</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Catedral da Sé" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+            
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/T2sj0Q88/IMG-20250802-WA0192.jpg" alt="Quebra-cabeça Era uma vez" onclick="openModal(this)">
+                        <h4>Era uma vez (1000 Pcs)</h4>
+                        <p>6,8C X 19,4L centímetros</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Era uma vez" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+            
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/mkPYR1H6/IMG-20250802-WA0193.jpg" alt="Quebra-cabeça Castelo de Gernstein" onclick="openModal(this)">
+                        <h4>Castelo de Gernstein (1000 Pcs)</h4>
+                        <p>69,7C x 49,7L centímetros</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Castelo de Gernstein" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+            
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/kg3Q34Xf/IMG-20250802-WA0194.jpg" alt="Quebra-cabeça Luar em Monte Saint-Michel" onclick="openModal(this)">
+                        <h4>Luar em Monte Saint-Michel (1000 pcs)</h4>
+                        <p>27C x 19,4L centímetros</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Luar em Monte Saint-Michel" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+            
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/7YT3W7D5/IMG-20250802-WA0196.jpg" alt="Quebra-cabeça Santa Ceia" onclick="openModal(this)">
+                        <h4>Santa Ceia (1000 Pcs)</h4>
+                        <p>27C x 38L</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Santa Ceia" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+            
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/k57WGpSS/IMG-20250802-WA0199.jpg" alt="Quebra-cabeça Monalisa" onclick="openModal(this)">
+                        <h4>Monalisa (1000 Pcs)</h4>
+                        <p>27,2C x 38L centímetros</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Monalisa" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+            
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/855WBftP/IMG-20250802-WA0201.jpg" alt="Quebra-cabeça Navio Pirata" onclick="openModal(this)">
+                        <h4>Navio Pirata (1000 Pcs)</h4>
+                        <p>19,4C x 27L centímetros</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Navio Pirata" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+            
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/g048ZHyT/IMG-20250802-WA0203.jpg" alt="Quebra-cabeça A Noite Estrelada de Van Gogh" onclick="openModal(this)">
+                        <h4>Vincent Van Gogh - A Noite Estrelada (1000 pcs)</h4>
+                        <p>44,9C x 62,3 L centímetros</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Vincent Van Gogh - A Noite Estrelada" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+            
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/gJThMcTy/IMG-20250802-WA0204.jpg" alt="Quebra-cabeça O Nascimento de Vênus de Botticelli" onclick="openModal(this)">
+                        <h4>Botticelli - Nascimento de Vênus (1000 Pcs)</h4>
+                        <p>44,9C x 62,3L centímetros</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Botticelli - Nascimento de Vênus" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+            
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/tJnx80KK/IMG-20250802-WA0206.jpg" alt="Quebra-cabeça Constelações" onclick="openModal(this)">
+                        <h4>Constelações (1000 pcs)</h4>
+                        <p>27C x 27L centímetros</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Constelações" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/66FjqBpG/IMG-20250802-WA0187-1.jpg"
+                        alt="Recanto dos Cisnes" onclick="openModal(this)">
+                        <h4>Recanto dos Cisnes (1000 PCs)</h4>
+                        <p>Moldura a sua escolha</p>
+                        <p>24Cx16L centímetros</p>
+                        <p class="price">R$ 280,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Recanto dos Cisnes" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="products-category">
+                <h4>Quebra-cabeças de 1500 Peças</h4>
+                <div class="product-grid">
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/G90yC7rH/IMG-20250802-WA0209.jpg" alt="Quebra-cabeça Cartonado Bruxelas" onclick="openModal(this)">
+                        <h4>Cartonado Bruxelas (1500 pcs)</h4>
+                        <p>90cm x 60cm</p>
+                        <p class="price">R$ 320,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Cartonado Bruxelas" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+                    
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/nz7c2DQD/IMG-20250802-WA0211.jpg" alt="Quebra-cabeça Pet na Gondola" onclick="openModal(this)">
+                        <h4>Pet na Gondola (1500 pcs)</h4>
+                        <p>90cm x 60cm</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 320,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Pet na Gondola" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/PrdrbNfC/IMG-20250802-WA0212.jpg" alt="Quebra-cabeça Cavalos Selvagens" onclick="openModal(this)">
+                        <h4>Cavalos Selvagens (1500 pcs)</h4>
+                        <p>60cm x 90cm</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 320,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Cavalos Selvagens" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/NG6jrRth/IMG-20250802-WA0213.jpg" alt="Quebra-cabeça Disney 100 anos: Posters" onclick="openModal(this)">
+                        <h4>Disney 100 anos: Posters (1500 pcs)</h4>
+                        <p>105cm x 35cm</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 350,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Disney 100 anos: Posters" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+                    
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/90YX5HbX/IMG-20250802-WA0214.jpg" alt="Quebra-cabeça Espaço Sideral" onclick="openModal(this)">
+                        <h4>Espaço Sideral (1500 pcs)</h4>
+                        <p>105cm x 35cm</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 330,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Espaço Sideral" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/RhBCDZcb/IMG-20250802-WA0216.jpg" alt="Quebra-cabeça Floresta Amazônica" onclick="openModal(this)">
+                        <h4>Floresta Amazônica (1500 pcs)</h4>
+                        <p>105cm x 35cm</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 320,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Floresta Amazônica" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/MKtZ9xXd/IMG-20250802-WA0217.jpg" alt="Quebra-cabeça Criação de Adão" onclick="openModal(this)">
+                        <h4>Criação de Adão (1500 pcs)</h4>
+                        <p>105cm x 35cm</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 320,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Criação de Adão" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+                    
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/sgXj88hy/IMG-20250802-WA0219.jpg" alt="Quebra-cabeça Costellammare dela Golfo" onclick="openModal(this)">
+                        <h4>Costellammare dela Golfo (1500 pcs)</h4>
+                        <p>105cm x 35cm</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 320,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Costellammare dela Golfo" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/Njzsw46X/IMG-20250802-WA0221.jpg" alt="Quebra-cabeça Oceano Azul" onclick="openModal(this)">
+                        <h4>Oceano Azul (1500 pcs)</h4>
+                        <p>105cm x 35cm</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 320,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Oceano Azul" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/nL9HVD2P/IMG-20250802-WA0223.jpg" alt="Quebra-cabeça Pôr do sol em Praga" onclick="openModal(this)">
+                        <h4>Pôr do sol em Praga (1500 pcs)</h4>
+                        <p>105cm x 35cm</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 320,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Pôr do sol em Praga" target="_blank" class="product-button">
+                            Escolha sua moldura
+                        </a>
+                    </div>
+                    
+                    <div class="product-item">
+                        <img src="https://i.postimg.cc/RFrvWZbV/IMG-20250802-WA0225.jpg" alt="Quebra-cabeça Amsterdã" onclick="openModal(this)">
+                        <h4>Amsterdã (1500 pcs)</h4>
+                        <p>105cm x 35cm</p>
+                        <p>Moldura de sua escolha</p>
+                        <p class="price">R$ 320,00</p>
+                        <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre a compra do quebra-cabeça: Amsterdã" target="_blank" class="product-button">
+                            Escolha sua moldura
+                    
+                        </a>
+                    </div>
+                    <div class="products-category">
+    <h4>Quebra-cabeças de 2000 Peças</h4>
+    <div class="product-grid">
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/dVvwVJJF/IMG-20250803-WA0002.jpg" alt="Mercearia" onclick="openModal(this)">
+            <h4>Mercearia (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Mercearia (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/CKx0bJZ6/IMG-20250803-WA0003.jpg" alt="Vilarejo Italiano" onclick="openModal(this)">
+            <h4>Vilarejo Italiano (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Vilarejo Italiano (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/sXtRdrTt/IMG-20250803-WA0004.jpg" alt="Vincent Van Gogh: A Noite Estrelada" onclick="openModal(this)">
+            <h4>Vincent Van Gogh - A Noite Estrelada (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 480,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Van Gogh - A Noite Estrelada (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/d17Kx1j2/IMG-20250803-WA0005.jpg" alt="Monumentos da Europa" onclick="openModal(this)">
+            <h4>Monumentos da Europa (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Monumentos da Europa (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/0NXsnmD5/IMG-20250803-WA0006.jpg" alt="Vilarejo das Flores" onclick="openModal(this)">
+            <h4>Vilarejo das Flores (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Vilarejo das Flores (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/KcM271zF/IMG-20250803-WA0007.jpg" alt="Dinossauros" onclick="openModal(this)">
+            <h4>Dinossauros (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Dinossauros (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/4yVRXSMn/IMG-20250803-WA0009.jpg" alt="Escola de Atenas" onclick="openModal(this)">
+            <h4>Escola de Atenas (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Escola de Atenas (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/dtcK5JkC/IMG-20250803-WA0010.jpg" alt="A Livraria" onclick="openModal(this)">
+            <h4>A Livraria (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: A Livraria (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/TYjvSBg4/IMG-20250803-WA0011.jpg" alt="Pantanal" onclick="openModal(this)">
+            <h4>Pantanal (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Pantanal (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/BnqfGNCQ/IMG-20250803-WA0012.jpg" alt="Titanic" onclick="openModal(this)">
+            <h4>Titanic (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Titanic (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/N0FhKMV3/IMG-20250803-WA0013.jpg" alt="Estação da Luz" onclick="openModal(this)">
+            <h4>Estação da Luz (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Estação da Luz (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/fbrGmsQJ/IMG-20250803-WA0014.jpg" alt="Dubrovinik" onclick="openModal(this)">
+            <h4>Dubrovinik (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Dubrovinik (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/cHtVczdT/IMG-20250803-WA0015.jpg" alt="Vilarejo Italiano" onclick="openModal(this)">
+            <h4>Vilarejo Italiano (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Vilarejo Italiano (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/prN3cBTv/IMG-20250803-WA0016.jpg" alt="Casa Na Praia" onclick="openModal(this)">
+            <h4>Casa na Praia (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Casa na Praia (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+
+        <div class="product-item">
+            <img src="https://i.postimg.cc/HnQRq7cy/IMG-20250803-WA0017.jpg" alt="Vista do Castelo" onclick="openModal(this)">
+            <h4>Vista do Castelo (2000 pcs)</h4>
+            <p>100cm x 75cm</p>
+            <p>Moldura de sua escolha</p>
+            <p class="price">R$ 450,00</p>
+            <a href="https://wa.me/5511986303952?text=Olá, gostaria de falar sobre o quebra-cabeça: Vista do Castelo (2000 pcs)" target="_blank" class="product-button">
+                Escolha sua moldura
+            </a>
+        </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <footer id="contato">
+        <p>Telefone: 11 98630-3952</p>
+        <p>Instagram: <a href="https://www.instagram.com/encaixe_perfeitoo" target="_blank">@encaixe_perfeitoo</a></p>
+        <p>&copy; 2025 Encaixe Perfeito. Todos os direitos reservados.</p>
+    </footer>
+    
+      </footer>
+    <script>
+    // Pega o modal
+    var modal = document.getElementById("myModal") || document.getElementById("imageModal");
+
+    // Pega a imagem do modal
+    var modalImg = document.getElementById("img01") || document.getElementById("modalImage");
+
+    // Pega o botão para fechar o modal
+    var span = document.getElementsByClassName("close-modal")[0];
+
+    // Função para abrir o modal ao clicar na imagem
+    function openModal(imageElement) {
+        modal.style.display = "flex"; // Usa flex para centralizar
+        modalImg.src = imageElement.src;
+        modalImg.alt = imageElement.alt || ''; // Para garantir que a descrição da imagem seja definida
+    }
+
+    // Função para abrir o modal automaticamente ao clicar nas imagens da lista
+    var images = document.querySelectorAll('.product-item img');
+    images.forEach(img => {
+        img.onclick = function() {
+            openModal(this); // Chama a função openModal
+        }
+    });
+
+    // Função para fechar o modal
+    span.onclick = function() { 
+        modal.style.display = "none";
+    }
+    
+    // Fecha o modal se o usuário clicar fora da imagem
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+          }
+        }
+    </script>
+
+</body>
+</html>
+
